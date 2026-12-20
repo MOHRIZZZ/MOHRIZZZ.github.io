@@ -56,6 +56,15 @@
   #bubble { position: fixed; bottom: 92px; z-index: 51; max-width: 240px; background: #fff; border: 2px solid #222;
     border-radius: 12px; padding: 10px 14px; font-size: 15px; line-height: 1.4; box-shadow: 3px 3px 0 #222; display: none; }
   #bubble.show { display: block; }
+  #peek.center { transition: transform .55s cubic-bezier(.3,1.5,.5,1), left .6s ease; }
+  #bubble.wide { max-width: 320px; width: calc(100vw - 16px); }
+  #bubble p { margin: 0; }
+  #msg { margin-top: 10px; display: grid; gap: 6px; font-size: 14px; }
+  #msg textarea, #msg input { font: 16px Georgia, serif; padding: 6px 8px; border: 1px solid #888; border-radius: 6px; width: 100%; box-sizing: border-box; }
+  #msg .row { display: flex; gap: 8px; margin-top: 4px; }
+  #msg button { font: 15px Georgia, serif; padding: 8px 14px; min-height: 40px; border: 2px solid #222; border-radius: 8px; background: #2ea043; color: #fff; cursor: pointer; }
+  #msg button[type=button] { background: #fff; color: #222; }
+  #msg[hidden] { display: none; }
   @media (prefers-reduced-motion: reduce) { #peek, #peek.dash { transition: none; } #peek.caught #hand { animation: none; } }
 </style>
 </head>
@@ -282,14 +291,26 @@ with ML, statistics and running careful experiments.
   <g id="hand"><rect x="19" y="14" width="2" height="5" fill="#2ea043"/><rect x="19" y="12" width="2" height="2" fill="#ffdcc3"/></g>
 </svg>
 </button>
-<div id="bubble" role="status" aria-live="polite"></div>
+<div id="bubble">
+  <p id="say" role="status" aria-live="polite"></p>
+  <form id="msg" hidden>
+    <label for="msg-text">Your message</label>
+    <textarea id="msg-text" rows="3" required maxlength="2000"></textarea>
+    <label for="msg-email">Your email, so he can reply (optional)</label>
+    <input id="msg-email" type="email" autocomplete="email">
+    <input id="msg-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+    <div class="row"><button type="submit">Send</button><button type="button" id="msg-no">No thanks</button></div>
+  </form>
+</div>
 
 <script>
 {
-  const p = document.getElementById('peek'), b = document.getElementById('bubble');
-  const eyes = document.getElementById('eyes'), mouth = document.getElementById('mouth');
+  const SEND_TO = 'https://formsubmit.co/ajax/mohrizb@gmail.com';
+  const $ = id => document.getElementById(id);
+  const p = $('peek'), b = $('bubble'), say = $('say'), form = $('msg');
+  const eyes = $('eyes'), mouth = $('mouth');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let state = 'hidden', timers = [];
+  let state = 'hidden', caught = 0, timers = [];
   const later = (f, ms) => timers.push(setTimeout(f, ms));
   const clear = () => { timers.forEach(clearTimeout); timers = []; };
   const look = x => eyes.setAttribute('transform', 'translate(' + x + ' 0)');
@@ -312,23 +333,23 @@ with ML, statistics and running careful experiments.
     schedule();
   }
 
-  function say(text) {
-    b.textContent = text;
-    const r = p.getBoundingClientRect();
-    b.style.left = Math.max(8, Math.min(r.left - 40, innerWidth - 260)) + 'px';
-    b.classList.add('show');
+  function place() {
+    const r = p.getBoundingClientRect(), w = b.offsetWidth || 260;
+    b.style.left = Math.max(8, Math.min(r.left + 42 - w / 2, innerWidth - w - 8)) + 'px';
   }
 
-  p.addEventListener('click', () => {
-    if (state !== 'up') return;
-    clear();
-    state = 'caught';
-    look(0);
-    mouth.setAttribute('height', '2');
-    p.classList.add('caught');
-    say('Hey, you caught me! Hello friend, what are you doing here?');
-    later(() => say('Okay, I have to run. Bye!'), 3500);
-    later(() => { b.classList.remove('show'); p.classList.add('dash'); }, 5000);
+  function talk(text) {
+    say.textContent = text;
+    b.classList.add('show');
+    place();
+  }
+
+  function runAway(after) {
+    later(() => {
+      b.classList.remove('show', 'wide');
+      form.hidden = true;
+      p.classList.add('dash');
+    }, after);
     later(() => {
       p.style.transition = 'none';
       p.className = '';
@@ -337,7 +358,72 @@ with ML, statistics and running careful experiments.
       p.style.transition = '';
       state = 'hidden';
       schedule();
-    }, 6000);
+    }, after + 1000);
+  }
+
+  p.addEventListener('click', () => {
+    if (state !== 'up') return;
+    clear();
+    state = 'caught';
+    caught++;
+    look(0);
+    mouth.setAttribute('height', '2');
+
+    if (caught === 1) {
+      p.classList.add('caught');
+      talk('Hey, you caught me! Hello friend, what are you doing here?');
+      later(() => talk('Okay, I have to run. Bye!'), 3500);
+      runAway(5000);
+      return;
+    }
+
+    // Second catch and after: walk to the middle and ask for help
+    p.style.left = 'calc(50vw - 42px)';
+    p.classList.add('caught', 'center');
+    later(() => { b.classList.add('wide'); talk('You again?! Okay okay... can you help me and my friend with our research?'); }, 600);
+    later(() => talk("I'm sooo tired, haha..."), 3800);
+    later(() => talk("Woahhh, sorry! I'm the one asking you for help. How can I help you?"), 6000);
+    later(() => { form.hidden = false; place(); $('msg-text').focus(); }, 7200);
+  });
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const text = $('msg-text').value.trim();
+    if (!text) return;
+    form.hidden = true;
+    talk("Bro, my AI isn't deployed yet, so I can't actually talk to you... but I'll leave your message for Mohriz, and it'll reach him by email.");
+    let ok = false;
+    if (!$('msg-honey').value) {
+      try {
+        const res = await fetch(SEND_TO, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            _subject: 'New message from your website',
+            _template: 'table',
+            _captcha: 'false',
+            message: text,
+            email: $('msg-email').value.trim() || '(not given)'
+          })
+        });
+        ok = res.ok;
+      } catch (err) { ok = false; }
+    }
+    later(() => {
+      if (ok) {
+        form.reset();
+        talk('Done, message sent! Okay, gotta run. Bye!');
+      } else {
+        talk("Hmm, it didn't send. Email him at mohrizb [at] gmail [dot] com. Bye!");
+      }
+      runAway(ok ? 2500 : 4500);
+    }, 3500);
+  });
+
+  $('msg-no').addEventListener('click', () => {
+    form.hidden = true;
+    talk('Okay, no worries. Bye!');
+    runAway(1800);
   });
 
   if (!calm) schedule();
