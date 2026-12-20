@@ -59,12 +59,13 @@
   #peek.center { transition: transform .55s cubic-bezier(.3,1.5,.5,1), left .6s ease; }
   #bubble.wide { max-width: 320px; width: calc(100vw - 16px); }
   #bubble p { margin: 0; }
-  #msg { margin-top: 10px; display: grid; gap: 6px; font-size: 14px; }
-  #msg textarea, #msg input { font: 16px Georgia, serif; padding: 6px 8px; border: 1px solid #888; border-radius: 6px; width: 100%; box-sizing: border-box; }
-  #msg .row { display: flex; gap: 8px; margin-top: 4px; }
-  #msg button { font: 15px Georgia, serif; padding: 8px 14px; min-height: 40px; border: 2px solid #222; border-radius: 8px; background: #2ea043; color: #fff; cursor: pointer; }
-  #msg button[type=button] { background: #fff; color: #222; }
-  #msg[hidden] { display: none; }
+  #win { position: fixed; bottom: 92px; z-index: 52; width: 250px; background: #fff; border: 2px solid #222; box-shadow: 3px 3px 0 #222; font-size: 14px; }
+  #win[hidden] { display: none; }
+  #win .bar { display: flex; justify-content: space-between; align-items: center; background: #111; color: #2ea043; font: 13px ui-monospace, Menlo, monospace; padding: 2px 4px 2px 8px; }
+  #win .bar button { background: none; border: 0; color: #fff; font-size: 20px; line-height: 1; width: 32px; height: 28px; cursor: pointer; }
+  #msg { display: grid; gap: 6px; padding: 8px; }
+  #msg textarea, #msg input { font: 16px Georgia, serif; padding: 4px 6px; border: 1px solid #888; width: 100%; box-sizing: border-box; }
+  #msg button { justify-self: end; font: 14px Georgia, serif; padding: 6px 14px; min-height: 36px; border: 2px solid #222; background: #2ea043; color: #fff; cursor: pointer; }
   @media (prefers-reduced-motion: reduce) { #peek, #peek.dash { transition: none; } #peek.caught #hand { animation: none; } }
 </style>
 </head>
@@ -81,6 +82,7 @@
     <p>Email: mohrizb [at] gmail [dot] com</p>
     <p><a href="https://github.com/MOHRIZZZ">GitHub</a> &middot;
        <a href="https://www.linkedin.com/in/mohriz-baloch-8b896438b">LinkedIn</a> &middot;
+       <a href="https://pwn.college/hacker/obtainer">pwn.college</a> &middot;
        <a href="Mohriz_Baloch_CV.pdf">CV (PDF)</a></p>
   </div>
 </div>
@@ -230,7 +232,7 @@ with ML, statistics and running careful experiments.
   plain one on real C programs. Repeated runs, coverage plots and crash triage; results will go on GitHub.
 </div>
 <div class="entry">
-  <b>pwn.college</b> <span class="meta">(ongoing)</span><br>
+  <b><a href="https://pwn.college/hacker/obtainer">pwn.college</a></b> <span class="meta">(ongoing, profile: obtainer)</span><br>
   Hands-on binary exploitation: stack and heap memory corruption, shellcode, reverse engineering with GDB.
 </div>
 <div class="entry">
@@ -276,30 +278,33 @@ with ML, statistics and running careful experiments.
 
 </div>
 
-<button id="peek" type="button" aria-label="A shy little character peeking from the bottom of the page">
+<button id="peek" type="button" aria-label="A little hacker in a long black coat peeking from the bottom of the page">
 <svg viewBox="0 0 24 24" aria-hidden="true">
-  <rect x="3" y="3" width="18" height="12" fill="#282c50"/>
-  <rect x="5" y="1" width="3" height="2" fill="#282c50"/><rect x="10" y="0" width="3" height="3" fill="#282c50"/><rect x="15" y="1" width="3" height="2" fill="#282c50"/>
-  <rect x="5" y="7" width="14" height="9" fill="#ffdcc3"/>
-  <rect x="4" y="3" width="16" height="4" fill="#282c50"/><rect x="5" y="7" width="3" height="2" fill="#282c50"/><rect x="11" y="7" width="2" height="2" fill="#282c50"/><rect x="16" y="7" width="3" height="2" fill="#282c50"/>
-  <rect x="6" y="5" width="12" height="1" fill="#464c82"/>
-  <g id="eyes"><rect x="7" y="10" width="3" height="4" fill="#1e1e3c"/><rect x="14" y="10" width="3" height="4" fill="#1e1e3c"/><rect x="7" y="10" width="1" height="1" fill="#fff"/><rect x="14" y="10" width="1" height="1" fill="#fff"/></g>
-  <rect x="6" y="14" width="2" height="1" fill="#ffa0aa"/><rect x="16" y="14" width="2" height="1" fill="#ffa0aa"/>
-  <rect id="mouth" x="11" y="15" width="2" height="1" fill="#c85a5a"/>
-  <rect x="10" y="16" width="4" height="1" fill="#ffdcc3"/>
-  <rect x="5" y="17" width="14" height="7" fill="#2ea043"/><rect x="11" y="17" width="2" height="3" fill="#1e7832"/>
-  <g id="hand"><rect x="19" y="14" width="2" height="5" fill="#2ea043"/><rect x="19" y="12" width="2" height="2" fill="#ffdcc3"/></g>
+  <rect x="1" y="19" width="22" height="5" fill="#0d0d0d"/>
+  <rect x="3" y="16" width="18" height="8" fill="#141414"/>
+  <rect x="4" y="13" width="3" height="5" fill="#1c1c1c"/><rect x="17" y="13" width="3" height="5" fill="#1c1c1c"/>
+  <rect x="10" y="16" width="4" height="8" fill="#262626"/><rect x="11" y="17" width="2" height="1" fill="#2ea043"/>
+  <rect x="6" y="2" width="12" height="4" fill="#111"/><rect x="5" y="4" width="14" height="3" fill="#111"/>
+  <rect x="6" y="6" width="12" height="9" fill="#f1c9a5"/>
+  <rect x="6" y="6" width="12" height="1" fill="#111"/>
+  <g id="eyes"><rect x="6" y="9" width="5" height="2" fill="#0a0a0a"/><rect x="13" y="9" width="5" height="2" fill="#0a0a0a"/><rect x="11" y="9" width="2" height="1" fill="#0a0a0a"/><rect x="7" y="9" width="1" height="1" fill="#2ea043"/><rect x="14" y="9" width="1" height="1" fill="#2ea043"/></g>
+  <rect id="mouth" x="11" y="13" width="2" height="1" fill="#a85a4a"/>
+  <rect x="10" y="15" width="4" height="1" fill="#f1c9a5"/>
+  <g id="hand"><rect x="20" y="13" width="2" height="5" fill="#141414"/><rect x="20" y="11" width="2" height="2" fill="#f1c9a5"/></g>
 </svg>
 </button>
 <div id="bubble">
   <p id="say" role="status" aria-live="polite"></p>
-  <form id="msg" hidden>
-    <label for="msg-text">Your message</label>
-    <textarea id="msg-text" rows="3" required maxlength="2000"></textarea>
-    <label for="msg-email">Your email, so he can reply (optional)</label>
-    <input id="msg-email" type="email" autocomplete="email">
+
+</div>
+
+<div id="win" hidden role="dialog" aria-labelledby="win-t">
+  <div class="bar"><span id="win-t">new_message.txt</span><button type="button" id="msg-no" aria-label="Close">&times;</button></div>
+  <form id="msg">
+    <textarea id="msg-text" rows="2" required maxlength="2000" aria-label="Your message" placeholder="Type your message..."></textarea>
+    <input id="msg-email" type="email" autocomplete="email" aria-label="Your email, optional" placeholder="Your email (optional)">
     <input id="msg-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
-    <div class="row"><button type="submit">Send</button><button type="button" id="msg-no">No thanks</button></div>
+    <button type="submit">Send</button>
   </form>
 </div>
 
@@ -307,7 +312,7 @@ with ML, statistics and running careful experiments.
 {
   const SEND_TO = 'https://formsubmit.co/ajax/mohrizb@gmail.com';
   const $ = id => document.getElementById(id);
-  const p = $('peek'), b = $('bubble'), say = $('say'), form = $('msg');
+  const p = $('peek'), b = $('bubble'), say = $('say'), form = $('msg'), win = $('win');
   const eyes = $('eyes'), mouth = $('mouth');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let state = 'hidden', caught = 0, timers = [];
@@ -338,6 +343,10 @@ with ML, statistics and running careful experiments.
     b.style.left = Math.max(8, Math.min(r.left + 42 - w / 2, innerWidth - w - 8)) + 'px';
   }
 
+  function placeWin() {
+    win.style.left = Math.max(8, Math.min(innerWidth / 2 - 125, innerWidth - 258)) + 'px';
+  }
+
   function talk(text) {
     say.textContent = text;
     b.classList.add('show');
@@ -347,7 +356,7 @@ with ML, statistics and running careful experiments.
   function runAway(after) {
     later(() => {
       b.classList.remove('show', 'wide');
-      form.hidden = true;
+      win.hidden = true;
       p.classList.add('dash');
     }, after);
     later(() => {
@@ -383,14 +392,14 @@ with ML, statistics and running careful experiments.
     later(() => { b.classList.add('wide'); talk('You again?! Okay okay... can you help me and my friend with our research?'); }, 600);
     later(() => talk("I'm sooo tired, haha..."), 3800);
     later(() => talk("Woahhh, sorry! I'm the one asking you for help. How can I help you?"), 6000);
-    later(() => { form.hidden = false; place(); $('msg-text').focus(); }, 7200);
+    later(() => { b.classList.remove('show'); win.hidden = false; placeWin(); $('msg-text').focus(); }, 7800);
   });
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const text = $('msg-text').value.trim();
     if (!text) return;
-    form.hidden = true;
+    win.hidden = true;
     talk("Bro, my AI isn't deployed yet, so I can't actually talk to you... but I'll leave your message for Mohriz, and it'll reach him by email.");
     let ok = false;
     if (!$('msg-honey').value) {
@@ -421,7 +430,7 @@ with ML, statistics and running careful experiments.
   });
 
   $('msg-no').addEventListener('click', () => {
-    form.hidden = true;
+    win.hidden = true;
     talk('Okay, no worries. Bye!');
     runAway(1800);
   });
