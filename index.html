@@ -39,6 +39,24 @@
     table.skills td:first-child { width: auto; display: block; }
     table.skills td { display: block; }
   }
+  /* peeking character */
+  #peek { position: fixed; bottom: 0; left: 70vw; width: 84px; height: 84px; padding: 0; border: 0; background: none;
+    cursor: pointer; z-index: 50; transform: translateY(105%); transition: transform .55s cubic-bezier(.3,1.5,.5,1); }
+  #peek svg { width: 100%; height: 100%; shape-rendering: crispEdges; display: block; }
+  #peek.up { transform: translateY(42%); }
+  #peek.caught { transform: translateY(0); }
+  #peek.dash { transition: transform .8s cubic-bezier(.6,0,.9,.4); transform: translate(115vw, 0) skewX(-14deg); }
+  #peek.dash::before { content: ""; position: absolute; right: 100%; top: 70%; width: 70px; height: 14px;
+    background: repeating-linear-gradient(#2ea043 0 3px, transparent 3px 6px); opacity: .6; }
+  #peek:focus-visible { outline: 2px solid #1a0dab; }
+  #eyes { transition: transform .35s; }
+  #hand { display: none; }
+  #peek.caught #hand { display: inline; animation: wave .4s steps(2) infinite; transform-origin: 20px 18px; }
+  @keyframes wave { 50% { transform: rotate(-12deg); } }
+  #bubble { position: fixed; bottom: 92px; z-index: 51; max-width: 240px; background: #fff; border: 2px solid #222;
+    border-radius: 12px; padding: 10px 14px; font-size: 15px; line-height: 1.4; box-shadow: 3px 3px 0 #222; display: none; }
+  #bubble.show { display: block; }
+  @media (prefers-reduced-motion: reduce) { #peek, #peek.dash { transition: none; } #peek.caught #hand { animation: none; } }
 </style>
 </head>
 <body>
@@ -248,5 +266,82 @@ with ML, statistics and running careful experiments.
 <footer>Last updated: December 2026</footer>
 
 </div>
+
+<button id="peek" type="button" aria-label="A shy little character peeking from the bottom of the page">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+  <rect x="3" y="3" width="18" height="12" fill="#282c50"/>
+  <rect x="5" y="1" width="3" height="2" fill="#282c50"/><rect x="10" y="0" width="3" height="3" fill="#282c50"/><rect x="15" y="1" width="3" height="2" fill="#282c50"/>
+  <rect x="5" y="7" width="14" height="9" fill="#ffdcc3"/>
+  <rect x="4" y="3" width="16" height="4" fill="#282c50"/><rect x="5" y="7" width="3" height="2" fill="#282c50"/><rect x="11" y="7" width="2" height="2" fill="#282c50"/><rect x="16" y="7" width="3" height="2" fill="#282c50"/>
+  <rect x="6" y="5" width="12" height="1" fill="#464c82"/>
+  <g id="eyes"><rect x="7" y="10" width="3" height="4" fill="#1e1e3c"/><rect x="14" y="10" width="3" height="4" fill="#1e1e3c"/><rect x="7" y="10" width="1" height="1" fill="#fff"/><rect x="14" y="10" width="1" height="1" fill="#fff"/></g>
+  <rect x="6" y="14" width="2" height="1" fill="#ffa0aa"/><rect x="16" y="14" width="2" height="1" fill="#ffa0aa"/>
+  <rect id="mouth" x="11" y="15" width="2" height="1" fill="#c85a5a"/>
+  <rect x="10" y="16" width="4" height="1" fill="#ffdcc3"/>
+  <rect x="5" y="17" width="14" height="7" fill="#2ea043"/><rect x="11" y="17" width="2" height="3" fill="#1e7832"/>
+  <g id="hand"><rect x="19" y="14" width="2" height="5" fill="#2ea043"/><rect x="19" y="12" width="2" height="2" fill="#ffdcc3"/></g>
+</svg>
+</button>
+<div id="bubble" role="status" aria-live="polite"></div>
+
+<script>
+{
+  const p = document.getElementById('peek'), b = document.getElementById('bubble');
+  const eyes = document.getElementById('eyes'), mouth = document.getElementById('mouth');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let state = 'hidden', timers = [];
+  const later = (f, ms) => timers.push(setTimeout(f, ms));
+  const clear = () => { timers.forEach(clearTimeout); timers = []; };
+  const look = x => eyes.setAttribute('transform', 'translate(' + x + ' 0)');
+
+  function schedule() { later(peek, 3000 + Math.random() * 7000); }
+
+  function peek() {
+    state = 'up';
+    p.style.left = (5 + Math.random() * 80) + 'vw';
+    p.classList.add('up');
+    later(() => look(-1.5), 700);
+    later(() => look(1.5), 1400);
+    later(() => look(0), 2100);
+    later(hide, 2700);
+  }
+
+  function hide() {
+    state = 'hidden';
+    p.classList.remove('up');
+    schedule();
+  }
+
+  function say(text) {
+    b.textContent = text;
+    const r = p.getBoundingClientRect();
+    b.style.left = Math.max(8, Math.min(r.left - 40, innerWidth - 260)) + 'px';
+    b.classList.add('show');
+  }
+
+  p.addEventListener('click', () => {
+    if (state !== 'up') return;
+    clear();
+    state = 'caught';
+    look(0);
+    mouth.setAttribute('height', '2');
+    p.classList.add('caught');
+    say('Hey, you caught me! Hello friend, what are you doing here?');
+    later(() => say('Okay, I have to run. Bye!'), 3500);
+    later(() => { b.classList.remove('show'); p.classList.add('dash'); }, 5000);
+    later(() => {
+      p.style.transition = 'none';
+      p.className = '';
+      mouth.setAttribute('height', '1');
+      void p.offsetWidth;
+      p.style.transition = '';
+      state = 'hidden';
+      schedule();
+    }, 6000);
+  });
+
+  if (!calm) schedule();
+}
+</script>
 </body>
 </html>
