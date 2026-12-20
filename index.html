@@ -26,7 +26,6 @@
     background: rgba(0,0,0,.6); color: #fff; cursor: pointer; }
   #song svg { width: 100%; height: 100%; display: block; }
   #song[aria-pressed=true] { background: #1db954; }
-  #player iframe { display: block; width: 190px; height: 80px; border: 0; margin-top: 6px; border-radius: 12px; }
   .top p { margin: 2px 0; }
   .role { font-style: italic; color: #444; }
   .menu { margin-top: 26px; font-size: 15px; }
@@ -86,7 +85,7 @@
   <div class="gifbox">
     <img src="dance.gif" alt="Dancing anime character">
     <button id="song" type="button" aria-pressed="false" aria-label="Play my song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
-    <div id="player"></div>
+    <audio id="audio" src="song.mp3" preload="none"></audio>
   </div>
   <div>
     <h1>Mohriz Baloch</h1>
@@ -455,21 +454,19 @@ with ML, statistics and running careful experiments.
   if (!calm) schedule();
 }
 {
-  const btn = document.getElementById('song'), box = document.getElementById('player');
-  btn.addEventListener('click', () => {
-    const on = !box.firstChild;
-    box.textContent = '';
-    if (on) {
-      const f = document.createElement('iframe');
-      f.src = 'https://open.spotify.com/embed/track/1emt164TuVK5zNSPwWWR7x?utm_source=generator&theme=0';
-      f.title = 'Spotify player';
-      f.allow = 'autoplay; clipboard-write; encrypted-media';
-      f.loading = 'lazy';
-      box.appendChild(f);
-    }
+  const btn = document.getElementById('song'), audio = document.getElementById('audio');
+  const START = 66; // seconds: where the best part begins
+  let started = false;
+  const set = on => {
     btn.setAttribute('aria-pressed', String(on));
-    btn.setAttribute('aria-label', on ? 'Hide my song' : 'Play my song');
+    btn.setAttribute('aria-label', on ? 'Stop my song' : 'Play my song');
+  };
+  btn.addEventListener('click', () => {
+    if (!audio.paused) { audio.pause(); set(false); return; }
+    if (!started) { audio.currentTime = START; started = true; }
+    audio.play().then(() => set(true)).catch(() => set(false));
   });
+  audio.addEventListener('ended', () => { audio.currentTime = START; audio.play(); });
 }
 </script>
 </body>
