@@ -20,7 +20,11 @@
   li { margin-bottom: 5px; }
   p { margin: 8px 0; }
   .top { display: flex; gap: 26px; align-items: center; }
-  .top img { width: 190px; height: auto; flex-shrink: 0; }
+  .top img { width: 190px; height: auto; display: block; }
+  .gifbox { width: 190px; flex-shrink: 0; }
+  #song { margin-top: 6px; width: 100%; min-height: 36px; font: 14px Georgia, serif; border: 1px solid #222; background: #fff; cursor: pointer; }
+  #song[aria-pressed=true] { background: #222; color: #fff; }
+  #player iframe { display: block; width: 190px; height: 107px; border: 0; margin-top: 6px; }
   .top p { margin: 2px 0; }
   .role { font-style: italic; color: #444; }
   .menu { margin-top: 26px; font-size: 15px; }
@@ -42,16 +46,16 @@
   /* peeking character */
   #peek { position: fixed; top: 0; left: 70vw; width: 84px; height: 84px; padding: 0; border: 0; background: none;
     cursor: pointer; z-index: 50; transform: translateY(-130%); transition: transform .7s cubic-bezier(.3,1.4,.5,1); }
-  #peek::after { content: ""; position: absolute; left: 41px; bottom: 100%; width: 2px; height: 100vh; background: #2ea043; }
+  #peek::after { content: ""; position: absolute; left: 41px; bottom: 100%; width: 2px; height: 100vh; background: #bbb; }
   #peek svg { width: 100%; height: 100%; shape-rendering: crispEdges; display: block; transform: rotate(180deg); }
-  #peek.up svg, #peek.caught svg { animation: sway 1.6s ease-in-out infinite; transform-origin: 50% 0; }
+  #peek.up svg, #peek.caught svg { animation: sway 1.6s ease-in-out infinite; }
   @keyframes sway { 0%, 100% { transform: rotate(176deg); } 50% { transform: rotate(184deg); } }
   #peek.up { transform: translateY(14vh); }
   #peek.caught { transform: translateY(16vh); }
   #peek.caught.center { transform: translateY(30vh); }
   #peek.dash { transition: transform .45s cubic-bezier(.6,0,.9,.4); transform: translateY(-140%); }
   #peek.dash::before { content: ""; position: absolute; left: 30px; top: 100%; width: 24px; height: 80px;
-    background: repeating-linear-gradient(90deg, #2ea043 0 3px, transparent 3px 7px); opacity: .6; }
+    background: repeating-linear-gradient(90deg, #999 0 3px, transparent 3px 7px); opacity: .6; }
   #peek:focus-visible { outline: 2px solid #1a0dab; }
   #eyes { transition: transform .35s; }
   #hand { display: none; }
@@ -77,7 +81,11 @@
 <div class="page">
 
 <div class="top">
-  <img src="dance.gif" alt="Dancing anime character">
+  <div class="gifbox">
+    <img src="dance.gif" alt="Dancing anime character">
+    <button id="song" type="button" aria-pressed="false">&#9834; Play song</button>
+    <div id="player"></div>
+  </div>
   <div>
     <h1>Mohriz Baloch</h1>
     <p class="role">Security-focused CS undergraduate</p>
@@ -282,19 +290,20 @@ with ML, statistics and running careful experiments.
 
 </div>
 
-<button id="peek" type="button" aria-label="A little hacker in a long black coat hanging upside down from the top of the page">
+<button id="peek" type="button" aria-label="A little pixel Spider-Man hanging upside down from the top of the page">
 <svg viewBox="0 0 24 24" aria-hidden="true">
-  <rect x="1" y="19" width="22" height="5" fill="#0d0d0d"/>
-  <rect x="3" y="16" width="18" height="8" fill="#141414"/>
-  <rect x="4" y="13" width="3" height="5" fill="#1c1c1c"/><rect x="17" y="13" width="3" height="5" fill="#1c1c1c"/>
-  <rect x="10" y="16" width="4" height="8" fill="#262626"/><rect x="11" y="17" width="2" height="1" fill="#2ea043"/>
-  <rect x="6" y="2" width="12" height="4" fill="#111"/><rect x="5" y="4" width="14" height="3" fill="#111"/>
-  <rect x="6" y="6" width="12" height="9" fill="#f1c9a5"/>
-  <rect x="6" y="6" width="12" height="1" fill="#111"/>
-  <g id="eyes"><rect x="6" y="9" width="5" height="2" fill="#0a0a0a"/><rect x="13" y="9" width="5" height="2" fill="#0a0a0a"/><rect x="11" y="9" width="2" height="1" fill="#0a0a0a"/><rect x="7" y="9" width="1" height="1" fill="#2ea043"/><rect x="14" y="9" width="1" height="1" fill="#2ea043"/></g>
-  <rect id="mouth" x="11" y="13" width="2" height="1" fill="#a85a4a"/>
-  <rect x="10" y="15" width="4" height="1" fill="#f1c9a5"/>
-  <g id="hand"><rect x="20" y="13" width="2" height="5" fill="#141414"/><rect x="20" y="11" width="2" height="2" fill="#f1c9a5"/></g>
+  <rect x="7" y="2" width="10" height="1" fill="#c81e1e"/><rect x="5" y="3" width="14" height="11" fill="#d62828"/><rect x="6" y="14" width="12" height="1" fill="#d62828"/>
+  <rect x="11" y="2" width="1" height="13" fill="#7a1010"/><rect x="5" y="6" width="14" height="1" fill="#7a1010"/><rect x="5" y="11" width="14" height="1" fill="#7a1010"/>
+  <rect x="8" y="3" width="1" height="11" fill="#9b1515"/><rect x="15" y="3" width="1" height="11" fill="#9b1515"/>
+  <g id="eyes">
+    <rect x="6" y="7" width="4" height="4" fill="#111"/><rect x="7" y="8" width="3" height="2" fill="#fff"/><rect x="6" y="7" width="1" height="1" fill="#d62828"/>
+    <rect x="14" y="7" width="4" height="4" fill="#111"/><rect x="14" y="8" width="3" height="2" fill="#fff"/><rect x="17" y="7" width="1" height="1" fill="#d62828"/>
+  </g>
+  <rect id="mouth" x="11" y="13" width="2" height="1" fill="#7a1010"/>
+  <rect x="10" y="15" width="4" height="1" fill="#d62828"/>
+  <rect x="3" y="16" width="18" height="8" fill="#1d4ed8"/><rect x="6" y="16" width="12" height="8" fill="#d62828"/>
+  <rect x="11" y="17" width="2" height="4" fill="#111"/><rect x="9" y="17" width="2" height="1" fill="#111"/><rect x="13" y="17" width="2" height="1" fill="#111"/><rect x="9" y="20" width="2" height="1" fill="#111"/><rect x="13" y="20" width="2" height="1" fill="#111"/>
+  <g id="hand"><rect x="20" y="13" width="2" height="5" fill="#1d4ed8"/><rect x="20" y="11" width="2" height="2" fill="#d62828"/></g>
 </svg>
 </button>
 <div id="bubble">
@@ -442,6 +451,25 @@ with ML, statistics and running careful experiments.
   });
 
   if (!calm) schedule();
+}
+{
+  const btn = document.getElementById('song'), box = document.getElementById('player');
+  const ID = 'DDOLJayy9Cs';
+  btn.addEventListener('click', () => {
+    if (box.firstChild) {
+      box.textContent = '';
+      btn.innerHTML = '&#9834; Play song';
+      btn.setAttribute('aria-pressed', 'false');
+      return;
+    }
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + ID + '?autoplay=1&loop=1&playlist=' + ID;
+    f.title = 'Song player';
+    f.allow = 'autoplay; encrypted-media';
+    box.appendChild(f);
+    btn.innerHTML = '&#10005; Stop song';
+    btn.setAttribute('aria-pressed', 'true');
+  });
 }
 </script>
 </body>
