@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper notes · Mohriz Baloch</title>
+<style>
+  body { margin: 0; background: #fff; color: #222; font: 16px/1.6 Georgia, "Times New Roman", serif; }
+  .page { max-width: 800px; margin: 40px auto 60px; padding: 0 20px; }
+  a { color: #1a0dab; }
+  a:visited { color: #5a2a8a; }
+  h1 { font-size: 28px; font-weight: normal; margin: 0 0 6px; }
+  h2 { font-size: 20px; font-weight: normal; border-bottom: 1px solid #ccc; padding-bottom: 3px; margin: 40px 0 6px; }
+  .venue { color: #666; font-style: italic; margin-bottom: 12px; }
+  table.review { border-collapse: collapse; width: 100%; }
+  table.review td { vertical-align: top; padding: 8px 0; border-bottom: 1px dashed #ddd; }
+  table.review tr:last-child td { border-bottom: 0; }
+  table.review td:first-child { width: 130px; font-weight: bold; padding-right: 14px; }
+  ol, ul { padding-left: 20px; margin: 4px 0; }
+  li { margin-bottom: 4px; }
+  p { margin: 0 0 8px; }
+  .small { font-size: 14px; color: #666; }
+  footer { margin-top: 44px; border-top: 1px solid #ccc; padding-top: 10px; font-size: 13px; color: #888; }
+  @media (max-width: 580px) { table.review td { display: block; width: auto !important; padding: 2px 0; } table.review td:last-child { padding-bottom: 12px; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<p><a href="index.html">&larr; Back to home</a></p>
+<h1>Paper notes</h1>
+<p class="small">My notes on security papers I've read closely: what problem they solve, how, and what I think the limits are.</p>
+
+<h2 id="vulseye">VULSEYE: Detect Smart Contract Vulnerabilities via Stateful Directed Graybox Fuzzing</h2>
+<div class="venue">IEEE Transactions on Information Forensics and Security (TIFS), Volume 20</div>
+<table class="review">
+  <tr><td>Problem</td><td>
+    Smart contract fuzzers (tools that throw semi-random inputs at a contract) have two weaknesses.
+    They ignore the contract's stored state, so they explore it blindly. They also chase full code coverage,
+    which wastes time on safe code instead of risky code.
+  </td></tr>
+  <tr><td>Solution</td><td>
+    VULSEYE is a <i>stateful directed</i> fuzzer. It finds risky code locations (code targets) and the variable
+    values needed to reach them (state targets), then spends more testing time on inputs that are closer to both.
+  </td></tr>
+  <tr><td>Method</td><td>
+    <ol>
+      <li>Convert the contract into a simplified form (SlithIR) and match it against known risky patterns, such as read &rarr; external call &rarr; write, to find suspicious locations.</li>
+      <li>Work backward from each location through the bytecode to find the conditions needed to reach it, then use a constraint solver to get exact variable values.</li>
+      <li>Score each test input by how close it gets to the target location and the target values.</li>
+      <li>Use a genetic algorithm (select the best, combine, mutate) to produce better inputs.</li>
+      <li>A detector checks each run for signs of a real vulnerability.</li>
+    </ol>
+  </td></tr>
+  <tr><td>Results</td><td>
+    Reached hard targets up to 8.46&times; faster than its own ablated versions. Found 42 of 42 known bugs,
+    against 38 for the next best tool. Reported 4,845 bugs in 42,738 real contracts (up to 9.7&times; more
+    than other tools) with a 91% true positive rate. Found 11 new bugs in 4 top DApps holding about $2.5M,
+    and disclosed them responsibly.
+  </td></tr>
+  <tr><td>Limitations</td><td>
+    <p><b>Stated by the authors:</b> results depend on the starting seeds; the false-positive rate comes from a
+    sample of 350 contracts; ITYFuzz bug types were labelled by hand.</p>
+    <p><b>My own observations:</b></p>
+    <ul>
+      <li>Loops are unrolled only 20 times.</li>
+      <li>Mapping variables keyed by an address are skipped as state targets.</li>
+      <li>The test oracles are borrowed from older tools.</li>
+      <li>The authors built or extended some of their own evaluation datasets.</li>
+      <li>False alarms occur on lottery contracts and on contracts already protected against reentrancy.</li>
+    </ul>
+  </td></tr>
+  <tr><td>Future work</td><td>Not stated in the paper.</td></tr>
+  <tr><td>Next to read</td><td>ConFuzzius, ITYFuzz, and AFLGo (the original directed greybox fuzzer).</td></tr>
+</table>
+
+<h2 id="narrowbeer">Narrowbeer: Breaking Widevine DRM</h2>
+<div class="venue">USENIX Security 2025</div>
+<table class="review">
+  <tr><td>Problem</td><td>
+    A DRM license should expire and only work once, but Widevine doesn't properly check time or randomness,
+    so an attacker can make a license last forever.
+  </td></tr>
+  <tr><td>Solution</td><td>
+    The authors built <i>Narrowbeer</i>, which hooks into the system to fix the time and random values,
+    so a license can be replayed on any device, indefinitely.
+  </td></tr>
+  <tr><td>In short</td><td>
+    Play a streaming video once, capture the small license file, and reuse it on another device without
+    a subscription.
+  </td></tr>
+  <tr><td>Next to read</td><td>
+    The paper's code repository on Zenodo, and <i>Exploring Widevine for Fun and Profit</i> by Patat et al.
+  </td></tr>
+</table>
+
+<footer>Last updated: December 2026</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohriz Baloch</title>
+<meta name="description" content="Mohriz Baloch, CS undergraduate at SZABIST Karachi. Software security, fuzzing, kernel memory safety, and security operations.">
+<style>
+  body {
+    margin: 0; background: #fff; color: #222;
+    font: 16px/1.6 Georgia, "Times New Roman", serif;
+  }
+  .page { max-width: 800px; margin: 40px auto 60px; padding: 0 20px; }
+  a { color: #1a0dab; }
+  a:visited { color: #5a2a8a; }
+  h1 { font-size: 30px; font-weight: normal; margin: 0 0 4px; }
+  h2 { font-size: 20px; font-weight: normal; border-bottom: 1px solid #ccc; padding-bottom: 3px; margin: 36px 0 12px; }
+  h3 { font-size: 16px; margin: 18px 0 4px; }
+  ul { padding-left: 22px; margin: 6px 0; }
+  li { margin-bottom: 5px; }
+  p { margin: 8px 0; }
+  .top { display: flex; gap: 26px; align-items: center; }
+  .top img { width: 190px; height: auto; flex-shrink: 0; }
+  .top p { margin: 2px 0; }
+  .role { font-style: italic; color: #444; }
+  .menu { margin-top: 26px; font-size: 15px; }
+  .menu a { margin-right: 12px; }
+  .small { font-size: 14px; color: #666; }
+  table.news td { vertical-align: top; padding: 3px 0; }
+  table.news td:first-child { width: 90px; color: #666; white-space: nowrap; }
+  .entry { margin-bottom: 16px; }
+  .entry .meta { color: #666; font-size: 15px; }
+  table.skills td { vertical-align: top; padding: 4px 0; }
+  table.skills td:first-child { width: 170px; font-weight: bold; padding-right: 12px; }
+  .goal { background: #f6f8fa; border-left: 3px solid #1a0dab; padding: 10px 16px; }
+  footer { margin-top: 44px; border-top: 1px solid #ccc; padding-top: 10px; font-size: 13px; color: #888; }
+  @media (max-width: 580px) {
+    .top { flex-direction: column; align-items: flex-start; }
+    table.skills td:first-child { width: auto; display: block; }
+    table.skills td { display: block; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="top">
+  <img src="dance.gif" alt="Dancing anime character">
+  <div>
+    <h1>Mohriz Baloch</h1>
+    <p class="role">Security-focused CS undergraduate</p>
+    <p>BS Computer Science (5th semester)<br>
+       SZABIST University, Karachi, Pakistan</p>
+    <p>Email: mohrizb [at] gmail [dot] com</p>
+    <p><a href="https://github.com/MOHRIZZZ">GitHub</a> &middot;
+       <a href="https://www.linkedin.com/in/mohriz-baloch-8b896438b">LinkedIn</a> &middot;
+       <a href="Mohriz_Baloch_CV.pdf">CV (PDF)</a></p>
+  </div>
+</div>
+
+<div class="menu">
+  <a href="#about">About</a>
+  <a href="#news">News</a>
+  <a href="#interests">Interests</a>
+  <a href="#research">Research</a>
+  <a href="#experience">Experience</a>
+  <a href="#projects">Projects</a>
+  <a href="#skills">Skills</a>
+  <a href="#education">Education</a>
+</div>
+
+<h2 id="about">About</h2>
+<p>
+I'm a computer science student at SZABIST in Karachi, and security is the thing I care about most.
+I like understanding how software breaks: how a small memory bug turns into full control of a system,
+and how we can find those bugs automatically before attackers do.
+</p>
+<p>
+I've seen security from both sides. As a SOC analyst at Rewterz I watched real attacks and alerts come in,
+and as a system administrator at CIBNP I kept systems running and secure. Now I want to work on the
+research side: finding vulnerabilities with fuzzing, understanding kernel memory safety, and using
+machine learning to make security tools better.
+</p>
+<p>
+I also do undergraduate research with Dr. Adil Ahmed Unar on federated learning, so I'm comfortable
+with ML, statistics and running careful experiments.
+</p>
+
+<div class="goal">
+  <b>What I'm working toward:</b> a PhD in software security, ideally on fuzzing and automated
+  vulnerability discovery. Right now I'm looking for <b>research internships</b> in this area.
+</div>
+
+<h2 id="news">News</h2>
+<table class="news">
+  <tr><td>Dec 2026</td><td>Applied to the CISPA Summer Research internship program.</td></tr>
+  <tr><td>Dec 2026</td><td>Launched <a href="https://revenemu.vercel.app/">Revenue</a>, a CRM startup I co-founded: 33 sign-ups and our first paying customer in the first month.</td></tr>
+  <tr><td>Dec 2026</td><td>Started a project reproducing the AFLFast result with AFL++ (see Research).</td></tr>
+  <tr><td>Aug 2026</td><td>Joined Spala AI (remote) on a contract, building sales pipelines and AI-powered CRM demos.</td></tr>
+</table>
+
+<h2 id="interests">Research Interests</h2>
+<ul>
+  <li><b>Fuzzing and automated vulnerability discovery:</b> how fuzzers decide what to try next, and how to measure whether one fuzzer is really better than another.</li>
+  <li><b>Linux kernel memory safety:</b> slab allocators, KFENCE, use-after-free bugs and how attackers exploit them.</li>
+  <li><b>Binary exploitation:</b> stack and heap bugs, reverse engineering, writing exploits.</li>
+  <li><b>Security operations:</b> detecting and responding to attacks in real networks.</li>
+  <li><b>AI for security:</b> using LLMs and machine learning to find, explain and fix bugs.</li>
+  <li><b>Federated learning:</b> training models across many devices without sharing raw data.</li>
+</ul>
+
+<h2 id="research">Research</h2>
+
+<h3>Current</h3>
+<div class="entry">
+  <b>Reproducing AFLFast</b> <span class="meta">(self-directed, in progress)</span><br>
+  AFLFast (<i>Coverage-based Greybox Fuzzing as Markov Chain</i>, Böhme et al.) showed that a fuzzer finds more
+  bugs if it spends more time on rarely-explored paths. I'm testing that claim myself by comparing AFL++
+  power schedules on real C programs, with repeated runs, coverage plots and crash triage.
+</div>
+<div class="entry">
+  <b>Federated Learning &amp; Digital-Twin Edge Networks</b> <span class="meta">(with Dr. Adil Ahmed Unar, SZABIST)</span><br>
+  Decentralised AI models for low-latency industrial IoT edge networks.
+</div>
+<div class="entry">
+  <b>Statistical Loss Optimisation</b> <span class="meta">(SZABIST)</span><br>
+  Empirical loss-surface modelling, linear regression and gradient descent in Python and PyTorch.
+</div>
+
+<h3>Literature reviews</h3>
+<p class="small">Papers I've studied in depth and written reviews on. <a href="reviews.html">Read my full notes &rarr;</a></p>
+<ul>
+  <li><i>Fence2Pwn</i> (USENIX Security '25): weaknesses in KFENCE, timing side channels, and escalating a use-after-free on <code>struct cred</code> in the Linux kernel.</li>
+  <li><i>Playing for K(H)eaps</i> (USENIX Security '22): how predictable the kernel heap layout is, cross-cache attacks and slab cache stability.</li>
+  <li><i>VULSEYE</i> (IEEE TIFS, vol. 20): stateful directed greybox fuzzing for finding vulnerabilities in smart contracts. <a href="reviews.html#vulseye">[notes]</a></li>
+  <li><i>Narrowbeer</i> (USENIX Security '25): a replay attack on Widevine DRM that makes a one-time license reusable forever. <a href="reviews.html#narrowbeer">[notes]</a></li>
+  <li>Federated learning edge networks for Industry 4.0: evaluating decentralised AI in industrial environments.</li>
+</ul>
+
+<h2 id="experience">Experience</h2>
+<div class="entry">
+  <b><a href="https://revenemu.vercel.app/">Revenue</a></b>, Co-founder <span class="meta">(Dec 2026 &ndash; present)</span><br>
+  An all-in-one CRM for small businesses that live on enquiries, such as clinics, estate agents and home services.
+  In its first month: 33 sign-ups and the first paying business.
+  <ul>
+    <li>Lead finder that pulls businesses from Google Maps and Google search straight into the CRM.</li>
+    <li>Follow-up radar across WhatsApp, email, Instagram and LinkedIn: leads quiet for 48 hours turn yellow, 72 hours turn red, and the app drafts the right message.</li>
+    <li>Owner dashboard, team leaderboard and commissions, a spreadsheet-style lead sheet and public lead-capture forms.</li>
+    <li>Connects to Claude and ChatGPT, so teams can ask their AI who to follow up and let it update leads.</li>
+    <li>Built on Supabase (database and sign-in) and Vercel, with paid plans and a 7-day free trial.</li>
+  </ul>
+</div>
+<div class="entry">
+  <b>Rewterz</b>, SOC Analyst<br>
+  Worked in the Security Operations Center: monitored security alerts, investigated suspicious activity
+  and helped respond to incidents.
+</div>
+<div class="entry">
+  <b>Spala AI</b>, Sales Manager <span class="meta">(contract, remote, Aug &ndash; Dec 2026)</span>
+  <ul>
+    <li>Built B2B sales pipelines from scratch: prospecting small businesses, outreach and lead acquisition.</li>
+    <li>Helped businesses replace manual spreadsheets with AI-powered CRM workflows.</li>
+    <li>Helped with the technical design and setup of Harbor CRM, building interactive demos.</li>
+  </ul>
+</div>
+<div class="entry">
+  <b>California Institute of Behavioral Neurosciences &amp; Psychology (CIBNP)</b>, System Administrator, later also Administrative &amp; Sales Assistant <span class="meta">(remote, Jul 2023 &ndash; present)</span>
+  <ul>
+    <li>Joined as system administrator: managed the organisation's Linux servers, with remote access over SSH keys, services in Docker containers, monitoring with Monit, and private networking with ZeroTier.</li>
+    <li>Later also took on sales and administration for their medical education programs: outreach to doctors preparing for USMLE, UKMLA and AMC exams, contributing to over $32,000 in enrolments.</li>
+    <li>Kept CRM records, scheduled consultations and coordinated with leadership in a fully remote team.</li>
+    <li>Now lead research groups of 6 people each, guiding them through literature reviews and manuscript writing.</li>
+  </ul>
+</div>
+<div class="entry">
+  <b>SZABIST University</b>, Undergraduate Research Student<br>
+  Federated learning and Linux security, supervised by Dr. Adil Ahmed Unar.
+</div>
+<div class="entry">
+  <b>Ibex Global</b>, Customer Support Representative <span class="meta">(Karachi, 2021 &ndash; 2023)</span><br>
+  International client communication and technical problem-solving under SLA targets.
+</div>
+
+<h2 id="projects">Projects</h2>
+
+<h3>Building</h3>
+<div class="entry">
+  <b><a href="https://revenemu.vercel.app/">Revenue</a></b> <span class="meta">(my startup, live)</span><br>
+  A CRM that replaces five tools for small sales teams: it finds leads from Google Maps, tells the team who to
+  follow up and on which channel, and shows the owner where the money is. Built on Supabase and Vercel, with
+  Google sign-in, paid plans and a connector so Claude or ChatGPT can read and update leads.
+  33 sign-ups and one paying business in the first month.
+</div>
+<div class="entry">
+  <b>Harbor CRM demos</b> <span class="meta">(Spala AI)</span><br>
+  Interactive demos showing small businesses how an AI-powered CRM can replace their manual spreadsheets.
+</div>
+
+<h3>Security</h3>
+<div class="entry">
+  <b>Reproducing AFLFast</b> <span class="meta">(in progress)</span><br>
+  An experiment testing whether AFL++'s AFLFast-style power schedule really finds more code and bugs than the
+  plain one on real C programs. Repeated runs, coverage plots and crash triage; results will go on GitHub.
+</div>
+<div class="entry">
+  <b>pwn.college</b> <span class="meta">(ongoing)</span><br>
+  Hands-on binary exploitation: stack and heap memory corruption, shellcode, reverse engineering with GDB.
+</div>
+<div class="entry">
+  <b>Operating Systems &amp; System Administration</b> <span class="meta">(recluze lecture series, 40 lectures)</span><br>
+  Processes, fork/exec, signals, threads, synchronisation, scheduling, paging, file systems,
+  OS security (access control, password hashing), cryptography and SSH, Docker, Puppet and server monitoring.
+</div>
+
+<h3>Security tools I'm studying</h3>
+<p class="small">Research tools I've forked to read, run and learn from.</p>
+<ul>
+  <li><b><a href="https://github.com/MOHRIZZZ/airsnitch">AirSnitch</a></b>: attacks that break Wi-Fi client isolation, letting an attacker on the same network intercept or inject traffic between devices that should be kept apart, across WPA2 and WPA3.</li>
+  <li><b><a href="https://github.com/MOHRIZZZ/geoinspector">GeoInspector</a></b> (Censored Planet, University of Michigan): measures when websites block users by country, across DNS, TCP, TLS and HTTP.</li>
+</ul>
+
+<h3>Smaller projects</h3>
+<ul>
+  <li><b><a href="https://github.com/MOHRIZZZ/szabist_carpool-">SZABIST Carpool</a></b>: a web app for SZABIST students to share rides to campus.</li>
+  <li><b><a href="https://github.com/MOHRIZZZ/Bash_Scripting_0..0">Bash scripting</a></b>: shell scripts covering loops, arrays, functions and user input.</li>
+  <li><b><a href="https://github.com/MOHRIZZZ/Research.-paths-">Research Paths</a></b>: my tracker of fast-track PhD programs and labs in AI and software security.</li>
+</ul>
+
+<h2 id="skills">Skills</h2>
+<table class="skills">
+  <tr><td>Security</td><td>Fuzzing (AFL++), memory safety, binary exploitation basics, SOC monitoring and incident triage</td></tr>
+  <tr><td>Systems</td><td>Linux, OS internals (processes, threads, memory, system calls), Linux kernel heap (slab, KFENCE), QEMU/KVM, Bash</td></tr>
+  <tr><td>System administration</td><td>SSH and key-based access, Docker, Puppet, Monit, ZeroTier, process and service management</td></tr>
+  <tr><td>Programming</td><td>C, C++, Python, JavaScript, HTML/CSS, PostgreSQL, Supabase, Vercel</td></tr>
+  <tr><td>ML &amp; Math</td><td>PyTorch, federated learning, linear algebra, applied statistics, regression</td></tr>
+  <tr><td>Tools</td><td>Git/GitHub, GDB, VS Code</td></tr>
+</table>
+
+<h2 id="education">Education</h2>
+<div class="entry">
+  <b>SZABIST University</b>, BS Computer Science <span class="meta">(Karachi, in progress)</span><br>
+  Academic merit scholarship: 1st rank, highest GPA in semester 2
+</div>
+<div class="entry">
+  <b>GCE A Levels</b> (1 A, 2 B) and <b>O Levels</b> (5 A*, 1 A, 2 B) <span class="meta">(Karachi)</span>
+</div>
+
+<footer>Last updated: December 2026</footer>
+
+</div>
+</body>
+</html>
