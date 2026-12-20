@@ -411,38 +411,48 @@ with ML, statistics and running careful experiments.
     later(() => { b.classList.remove('show'); win.hidden = false; placeWin(); $('msg-text').focus(); }, 7800);
   });
 
-  form.addEventListener('submit', async e => {
+  async function send(text, email) {
+    const stop = new AbortController();
+    const t = setTimeout(() => stop.abort(), 8000);
+    try {
+      const res = await fetch(SEND_TO, {
+        method: 'POST',
+        signal: stop.signal,
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          _subject: 'New message from your website',
+          _template: 'table',
+          _captcha: 'false',
+          message: text,
+          email: email || '(not given)'
+        })
+      });
+      return res.ok;
+    } catch (err) {
+      return false;
+    } finally {
+      clearTimeout(t);
+    }
+  }
+
+  form.addEventListener('submit', e => {
     e.preventDefault();
     const text = $('msg-text').value.trim();
     if (!text) return;
     win.hidden = true;
     talk("Bro, my AI isn't deployed yet, so I can't actually talk to you... but I'll leave your message for Mohriz, and it'll reach him by email.");
-    let ok = false;
-    if (!$('msg-honey').value) {
-      try {
-        const res = await fetch(SEND_TO, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({
-            _subject: 'New message from your website',
-            _template: 'table',
-            _captcha: 'false',
-            message: text,
-            email: $('msg-email').value.trim() || '(not given)'
-          })
-        });
-        ok = res.ok;
-      } catch (err) { ok = false; }
-    }
-    later(() => {
-      if (ok) {
-        form.reset();
-        talk('Done, message sent! Okay, gotta run. Bye!');
-      } else {
-        talk("Hmm, it didn't send. Email him at mohrizb [at] gmail [dot] com. Bye!");
-      }
+    const result = $('msg-honey').value ? Promise.resolve(false) : send(text, $('msg-email').value.trim());
+    form.reset();
+    let done = false;
+    const finish = ok => {
+      if (done) return;
+      done = true;
+      talk(ok ? 'Done, message sent! Okay, gotta run. Bye!'
+              : "Hmm, it didn't go through. Email him at mohrizb [at] gmail [dot] com. Bye!");
       runAway(ok ? 2500 : 4500);
-    }, 3500);
+    };
+    // Say the line, then leave as soon as the send finishes (it gives up after 8 seconds).
+    later(() => result.then(finish), 3500);
   });
 
   $('msg-no').addEventListener('click', () => {
