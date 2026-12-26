@@ -173,7 +173,7 @@ with ML, statistics and running careful experiments.
 <p class="small">Papers I've studied in depth and written reviews on. <a href="reviews.html">Read my full notes &rarr;</a></p>
 <ul>
   <li><i>Fence2Pwn</i> (USENIX Security '25): weaknesses in KFENCE, timing side channels, and escalating a use-after-free on <code>struct cred</code> in the Linux kernel.</li>
-  <li><i>Playing for K(H)eaps</i> (USENIX Security '22): how predictable the kernel heap layout is, cross-cache attacks and slab cache stability.</li>
+  <li><i>Playing for K(H)eaps</i> (USENIX Security '22): how predictable the kernel heap layout is, cross-cache attacks and slab cache stability. <a href="https://www.usenix.org/conference/usenixsecurity22/presentation/zeng">[paper]</a> <a href="kheaps-slides.pdf">[my slides]</a></li>
   <li><i>VULSEYE</i> (IEEE TIFS, vol. 20): stateful directed greybox fuzzing for finding vulnerabilities in smart contracts. <a href="reviews.html#vulseye">[notes]</a></li>
   <li><i>Narrowbeer</i> (USENIX Security '25): a replay attack on Widevine DRM that makes a one-time license reusable forever. <a href="reviews.html#narrowbeer">[notes]</a></li>
   <li>Federated learning edge networks for Industry 4.0: evaluating decentralised AI in industrial environments.</li>
@@ -239,6 +239,18 @@ with ML, statistics and running careful experiments.
 </div>
 
 <h3>Security</h3>
+<div class="entry">
+  <b>Playing for K(H)eaps: Linux kernel exploit reliability</b> <span class="meta">(OS course presentation, SZABIST, 2026)</span><br>
+  I led our group's presentation of the USENIX Security '22 paper on why Linux kernel heap exploits fail and
+  how attackers make them work almost every time (38.61% &rarr; 90.94% success). We mapped it to OS concepts:
+  the slab allocator, heap spraying with many processes, CPU pinning against task migration, background heap
+  noise and privilege escalation through <code>struct cred</code>. Live demo of slab memory and <code>taskset</code>.
+  With Muhammad Haris Aziz, Muhammad Faizan Imran and Muhammad Awais.<br>
+  <a href="kheaps-slides.pdf">[slides]</a>
+  <a href="https://drive.google.com/file/d/1XfzMzmRD-7ZgEqkBnbQOhO-WxbGwhNpV/view?usp=sharing">[video]</a>
+  <a href="https://www.usenix.org/conference/usenixsecurity22/presentation/zeng">[paper]</a>
+  <a href="https://github.com/sefcom/KHeaps">[authors' code]</a>
+</div>
 <div class="entry">
   <b>Reproducing AFLFast</b> <span class="meta">(in progress)</span><br>
   An experiment testing whether AFL++'s AFLFast-style power schedule really finds more code and bugs than the
