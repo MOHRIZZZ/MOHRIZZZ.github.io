@@ -172,9 +172,18 @@ with ML, statistics and running careful experiments.
 
 <h3>Literature reviews</h3>
 <p class="small">Papers I've studied in depth and written reviews on. <a href="reviews.html">Read my full notes &rarr;</a></p>
+<div class="goal" style="margin:10px 0 14px">
+  <b>Featured: <i>Playing for K(H)eaps</i></b> (USENIX Security '22)<br>
+  Why Linux kernel heap exploits fail, and how attackers push their success from 38.61% to 90.94%.
+  I presented it with my OS course group, mapping it to the slab allocator, heap spraying, CPU pinning,
+  concurrency and privilege escalation, with a live <code>slabtop</code>/<code>taskset</code> demo.<br>
+  <b><a href="https://drive.google.com/file/d/1XfzMzmRD-7ZgEqkBnbQOhO-WxbGwhNpV/view?usp=sharing">&#9654; Watch our presentation</a></b> &middot;
+  <a href="kheaps-slides.pdf">Slides (PDF)</a> &middot;
+  <a href="https://www.usenix.org/conference/usenixsecurity22/presentation/zeng">Paper</a> &middot;
+  <a href="https://github.com/MOHRIZZZ/playing-for-kheaps-os">Demo code</a>
+</div>
 <ul>
   <li><i>Fence2Pwn</i> (USENIX Security '25): weaknesses in KFENCE, timing side channels, and escalating a use-after-free on <code>struct cred</code> in the Linux kernel.</li>
-  <li><i>Playing for K(H)eaps</i> (USENIX Security '22): how predictable the kernel heap layout is, cross-cache attacks and slab cache stability. <a href="https://www.usenix.org/conference/usenixsecurity22/presentation/zeng">[paper]</a> <a href="kheaps-slides.pdf">[my slides]</a></li>
   <li><i>VULSEYE</i> (IEEE TIFS, vol. 20): stateful directed greybox fuzzing for finding vulnerabilities in smart contracts. <a href="reviews.html#vulseye">[notes]</a></li>
   <li><i>Narrowbeer</i> (USENIX Security '25): a replay attack on Widevine DRM that makes a one-time license reusable forever. <a href="reviews.html#narrowbeer">[notes]</a></li>
   <li>Federated learning edge networks for Industry 4.0: evaluating decentralised AI in industrial environments.</li>
